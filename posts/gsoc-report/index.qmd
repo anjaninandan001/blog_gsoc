@@ -1,0 +1,198 @@
+---
+title: "Google Summer of Code 2026 – Final Report"
+author: "Anjani Nandan"
+date: "2026-08-20"
+categories: [GSOC, Statistical Computing, R, Open Source Contribution, Hugging Face, Nanoparquet, Parquet]
+---
+
+## Overview
+
+I am Anjani Nandan, and my Google Summer of Code (GSoC) journey has a lot of meaning for me.
+
+Before GSoC, I had almost no knowledge about what GSoC was or how open-source development actually worked. When I started this journey, my main expectation was to learn technical skills and contribute to a real software project. However, by the end of the program, I realized that GSoC gave me much more than technical knowledge.
+
+This report is not only about what I implemented technically. It is also about how GSoC positively impacted me as a person and as a future software engineer.
+
+One of the biggest things I learned was **how to work professionally**: how to communicate with mentors, how to discuss technical decisions, how to take responsibility for my work, and how to think about a problem before jumping into implementation.
+
+My mentors played an immense role in transforming many of my naive ideas into much more mature approaches. What I appreciated most was the freedom they gave me to think independently.
+
+Instead of always telling me what to implement, they often gave me a problem, explained the context, and allowed me to explore possible solutions on my own. I would then come back with my understanding, ideas, and questions, and we would discuss them together.
+
+This taught me an important lesson: **independent thinking does not mean working alone**. Good teamwork can actually create space for independent thinking while still providing collaboration, discussion, and feedback when needed.
+
+During this project, I encountered many concepts for the first time, including:
+
+* symbolic links (symlink)
+* pagination
+* vcr
+* caching for revision datasets
+* pkgdown
+* parallel API fetching
+* other mlr3 ecosystem packages related to this project, which I explored, such as mlr3, mlr3learners etc.
+
+
+Many of these concepts were completely new to me at the beginning of GSoC. By working on a real project, I was able to understand not only what these concepts mean, but also **why and when they are useful in real software systems**.
+I worked on the repository [mlr3hf](https://github.com/mlr-org/mlr3hf).
+You can also visit the [package documentation](https://mlr-org.github.io/mlr3hf/)
+
+---
+
+## What Is the Project?
+
+The goal of my project was to develop an R package that allows users to download datasets from the **Hugging Face Hub** and convert them into objects that can be used within the `mlr3` ecosystem.
+
+The package provides functionality to access Hugging Face datasets and represent them as either an `HFData` object or an `mlr3` Task.
+
+The project focuses on making dataset access convenient while also providing an efficient **caching system**.
+
+The design of the caching system was inspired by the architecture used in [hfhub](https://github.com/mlverse/hfhub/blob/master/R/hub_download.R). The main idea was to avoid downloading the same dataset repeatedly and to support different dataset revisions, including specific commit hashes.
+
+I also documented the design and architectural decisions in the project repository so that future contributors can understand the reasoning behind the implementation.
+
+---
+
+## My Contributions
+
+Since the project was developed largely from scratch, I worked on several different parts of the package, including dataset downloading, caching, metadata handling, Parquet access, testing, and conversion into `mlr3` objects.
+
+During GSoC, I opened more than 20 pull requests and issues, covering different aspects of the implementation, testing, documentation, CI, and project infrastructure.
+
+A complete list of my pull requests and issues is provided below.
+
+---
+
+## Pull Requests and Issues
+
+I opened more than 20 pull requests and issues throughout the GSoC period.
+
+Every pull request that I submitted was eventually merged, and there are currently no pending changes from my GSoC work upstream.
+
+| PR/Issue | Description                                                                | Status | Link                                                        |
+| -------- | -------------------------------------------------------------------------- | ------ | ----------------------------------------------------------- |
+| PR #3    | Implementing dataset downloads and fixing `R CMD check` issues             | Merged | [PR #3](https://github.com/mlr-org/mlr3hf/pull/3)   |
+| PR #4    | Adding a dependency for dataset descriptions                               | Merged | [PR #4](https://github.com/mlr-org/mlr3hf/pull/4)   |
+| PR #6    | Adding `pkgdown`                                                           | Merged | [PR #6](https://github.com/mlr-org/mlr3hf/pull/6)   |
+| PR #9    | Implementing dataset caching                                               | Merged | [PR #9](https://github.com/mlr-org/mlr3hf/pull/9)   |
+| PR #10   | Adding Netlify integration                                                 | Merged | [PR #10](https://github.com/mlr-org/mlr3hf/pull/10) |
+| PR #12   | Adding GitHub Pages and preview comments to show changes                   | Merged | [PR #12](https://github.com/mlr-org/mlr3hf/pull/12) |
+| PR #15   | Implementing `list_datasets()`                                             | Merged | [PR #15](https://github.com/mlr-org/mlr3hf/pull/15) |
+| PR #16   | Removing the built-in container from the workflows                         | Merged | [PR #16](https://github.com/mlr-org/mlr3hf/pull/16) |
+| PR #20   | Fixing `skip()` and adding `vcr`                                           | Merged | [PR #20](https://github.com/mlr-org/mlr3hf/pull/20) |
+| PR #22   | Adding the caching design documentation                                    | Merged | [PR #22](https://github.com/mlr-org/mlr3hf/pull/22) |
+| PR #25   | Resolving [Issue #24](https://github.com/mlr-org/mlr3hf/issues/24) | Merged | [PR #25](https://github.com/mlr-org/mlr3hf/pull/25) |
+| PR #26   | Adding `backend_parquet.R` and `backend_hfhub.R`                           | Merged | [PR #26](https://github.com/mlr-org/mlr3hf/pull/26) |
+| PR #27   | Task creation and vignettes                                                | Merged | [PR #27](https://github.com/mlr-org/mlr3hf/pull/27) |
+| PR #29   | fixing file_name in url                                                    | Merged | [PR #29](https://github.com/mlr-org/mlr3hf/pull/29) |
+| PR #30   | solving [issues 17](https://github.com/mlr-org/mlr3hf/pull/17)             | Merged | [PR #30](https://github.com/mlr-org/mlr3hf/pull/30) |
+| PR #33   | correcting subdirectory file_name                                          | Merged | [PR #33](https://github.com/mlr-org/mlr3hf/pull/33) |
+---
+
+## Challenges I Faced
+
+The biggest challenge for me was not writing individual functions. It was **making design decisions**.
+
+When developing a package from scratch, there are often several ways to solve the same problem. Choosing one approach requires thinking about future users, maintainability, performance, edge cases, and how the different components of the package will interact.
+
+The caching design was a particularly challenging part.
+
+I also had to learn how real open-source projects work:
+
+* understanding an existing codebase,
+* reading documentation and source code,
+* discussing design decisions,
+* writing tests,
+* responding to code review,
+* debugging unexpected behavior,
+* maintaining backward compatibility,
+* and thinking about how future contributors will understand the code.
+
+At several points, I was unsure whether my approach was the right one. Instead of simply giving me the answer, my mentors encouraged me to think through the problem and explain my reasoning.
+
+That process helped me become more comfortable with uncertainty.
+
+I learned that **not knowing the answer immediately is normal in software engineering**. What matters is developing the ability to investigate, reason, experiment, discuss, and eventually arrive at a good solution.
+
+---
+
+## What I Learned Beyond Technical Skills
+
+GSoC taught me several things that I don't think I could have learned as effectively from a course or textbook.
+
+### 1. How to Communicate With Mentors
+
+Before GSoC, I did not have much experience discussing technical problems with experienced software developers.
+
+I learned how to explain:
+
+* what I understood,
+* what I had tried,
+* where I was stuck,
+* why I preferred a particular approach,
+* and what trade-offs I was considering.
+
+This made my technical communication much clearer.
+
+### 2. Think Independently
+
+My mentors gave me significant freedom to explore solutions before discussing them.
+
+This taught me to first ask myself:
+
+> "What do I think the solution should be, and why?"
+
+Only after developing my own understanding would I discuss it with my mentors.
+
+This habit has become one of the most valuable outcomes of GSoC for me.
+
+---
+
+## Current State of the Package
+
+At the end of GSoC, the major planned components of the project have been implemented.
+
+The package currently provides functionality for downloading and accessing datasets from Hugging Face, caching them locally, working with different revisions, and converting the data into objects usable by the mlr3 ecosystem.
+
+However, I do not consider the project "finished," in the sense that no software project is ever completely finished.
+
+A few concrete areas remain open for future work:
+
+* support for additional dataset formats beyond Parquet, csv and tsv,
+* broader test coverage for edge cases in the caching layer,
+* and continued documentation updates as the mlr3 ecosystem evolves.
+
+If you find a bug, or see an area that can be improved, raise an [issue](https://github.com/mlr-org/mlr3hf/issues), contributions are welcome.
+
+---
+
+## Acknowledgements
+
+I sincerely acknowledge my mentors, **Toby Dylan Hocking** and **Sebastian Fischer**, for their guidance and support throughout this journey. I am also grateful to **The R Project for Statistical Computing** for providing me with the opportunity to be part of this experience.
+
+However, I want to acknowledge my mentors for something beyond simply helping me complete the project.
+
+They helped me become a better software engineer.
+
+They did not simply provide solutions whenever I was stuck. Instead, they often gave me the space to think, make mistakes, explore alternatives, and return with my own understanding. That freedom was extremely valuable to me.
+
+I started GSoC with very limited knowledge of open-source development. I am finishing it with not only a completed project, but also a much better understanding of how to approach unfamiliar problems, communicate technical ideas, work professionally, and contribute to a collaborative software project.
+
+For that, I am genuinely grateful to my mentors and everyone who contributed to this project.
+
+---
+
+## Final Reflection
+
+Looking back, GSoC was much more than a coding project for me.
+
+When I started, I thought the main outcome would be technical learning. Instead, I learned how to approach problems, how to communicate, how to work with experienced developers, how to accept feedback, and how to take ownership of my work.
+
+The technical concepts I learned—caching, symlinks, pagination, ETags, commit hashes, Parquet, Hugging Face APIs, and `mlr3`—are important.
+
+But the bigger lesson for me was learning **how to learn**.
+
+I started this journey with very little understanding of open-source software development. I am ending it with a real contribution, experience working with mentors and contributors, and a much clearer idea of what professional software engineering looks like.
+
+For me, that is the real meaning of GSoC.
+
+---
