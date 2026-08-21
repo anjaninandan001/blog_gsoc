@@ -21,34 +21,49 @@ Instead of always telling me what to implement, they often gave me a problem, ex
 
 This taught me an important lesson: **independent thinking does not mean working alone**. Good teamwork can actually create space for independent thinking while still providing collaboration, discussion, and feedback when needed.
 
-During this project, I encountered many concepts for the first time, including:
+During the project, I also encountered and learned several concepts and tools that were new to me. Some of the important ones were:
 
-* symbolic links (symlink)
-* pagination
-* vcr
-* caching for revision datasets
-* pkgdown
-* parallel API fetching
-* other mlr3 ecosystem packages related to this project, which I explored, such as mlr3, mlr3learners etc.
+* **Symbolic links (symlinks):** A symbolic link is a special type of file that points to another file or directory. I used this concept while working on the caching system, where symlinks can help avoid unnecessary duplication of dataset files while still making them accessible from different locations.
+
+* **Pagination:** APIs may return a large number of results, so instead of returning everything in a single response, the results are divided into smaller pages. I learned how to work with paginated Hugging Face APIs to retrieve datasets in manageable chunks.
+
+* **`vcr`:** `vcr` is an R package used for recording HTTP requests and their responses so that they can be replayed during testing. This allows tests involving external APIs to be more reliable and avoids making unnecessary network requests every time the tests are run.
+
+* **Caching for dataset revisions:** A dataset can have multiple versions or revisions over time. I learned how to design a caching system that can distinguish between different revisions, including specific commit hashes, so that users can reliably access the version of the dataset they requested.
+
+* **`pkgdown`:** `pkgdown` is an R tool for automatically generating websites and documentation for R packages. I learned how package documentation, reference pages, articles, and other resources can be organized and published as a documentation website.
+
+* **Parallel API fetching:** When working with APIs, making requests one after another can be slow, especially when many independent requests are required. I learned how to perform multiple API requests concurrently to improve the efficiency of operations such as fetching dataset information.
+
+* **Other packages in the `mlr3` ecosystem:** I also explored related packages such as `mlr3` and `mlr3learners` to understand how the different components of the ecosystem work together. This helped me understand how datasets are represented as Tasks and how those Tasks can subsequently be used with machine learning learners and other `mlr3` functionality.
+
+Working on a real project helped me understand not only **what these concepts mean, but also why and when they are useful in real software systems**.
 
 
-Many of these concepts were completely new to me at the beginning of GSoC. By working on a real project, I was able to understand not only what these concepts mean, but also **why and when they are useful in real software systems**.
 I worked on the repository [mlr3hf](https://github.com/mlr-org/mlr3hf).
-You can also visit the [package documentation](https://mlr-org.github.io/mlr3hf/)
+
+You can also visit the [package documentation](https://mlr-org.github.io/mlr3hf/). A development version of the package has been released on [r-universe](https://mlr-org.r-universe.dev/mlr3hf).
+
+We are currently planning to submit the package to **CRAN** after making some final refinements.
+
 
 ---
 
 ## What Is the Project?
 
-The goal of my project was to develop an R package that allows users to download datasets from the **Hugging Face Hub** and convert them into objects that can be used within the `mlr3` ecosystem.
+Before introducing my project, I would like to briefly explain **what Hugging Face is and why datasets from Hugging Face are useful**.
 
-The package provides functionality to access Hugging Face datasets and represent them as either an `HFData` object or an `mlr3` Task.
+**Hugging Face** is a platform that provides a large collection of datasets, models, and other resources that are widely used in machine learning and deep learning. In my project, I mainly focused on the **Hugging Face Hub for datasets**. You can visit the [Hugging Face website](https://huggingface.co/) to explore these resources.
 
-The project focuses on making dataset access convenient while also providing an efficient **caching system**.
+So, why do we need these datasets?
 
-The design of the caching system was inspired by the architecture used in [hfhub](https://github.com/mlverse/hfhub/blob/master/R/hub_download.R). The main idea was to avoid downloading the same dataset repeatedly and to support different dataset revisions, including specific commit hashes.
+Researchers, students, and developers often need datasets to experiment with, develop, and evaluate machine learning models. However, simply downloading a dataset is not always enough. In the **R ecosystem**, users of `mlr3` work with datasets through a specific abstraction called a **Task**.
 
-I also documented the design and architectural decisions in the project repository so that future contributors can understand the reasoning behind the implementation.
+An `mlr3` Task contains the dataset together with information about its **features, target variable, and other relevant metadata**. This allows the dataset to be directly used with the different components of the `mlr3` ecosystem.
+
+This is where **mlr3hf** comes in.
+
+The goal of my project was to develop an R package that allows users to **access datasets from the Hugging Face Hub and convert them into objects that can be used within the `mlr3` ecosystem**.
 
 ---
 
@@ -104,7 +119,6 @@ I also had to learn how real open-source projects work:
 * writing tests,
 * responding to code review,
 * debugging unexpected behavior,
-* maintaining backward compatibility,
 * and thinking about how future contributors will understand the code.
 
 At several points, I was unsure whether my approach was the right one. Instead of simply giving me the answer, my mentors encouraged me to think through the problem and explain my reasoning.
@@ -169,30 +183,8 @@ If you find a bug, or see an area that can be improved, raise an [issue](https:/
 
 I sincerely acknowledge my mentors, **Toby Dylan Hocking** and **Sebastian Fischer**, for their guidance and support throughout this journey. I am also grateful to **The R Project for Statistical Computing** for providing me with the opportunity to be part of this experience.
 
-However, I want to acknowledge my mentors for something beyond simply helping me complete the project.
-
-They helped me become a better software engineer.
-
-They did not simply provide solutions whenever I was stuck. Instead, they often gave me the space to think, make mistakes, explore alternatives, and return with my own understanding. That freedom was extremely valuable to me.
-
-I started GSoC with very limited knowledge of open-source development. I am finishing it with not only a completed project, but also a much better understanding of how to approach unfamiliar problems, communicate technical ideas, work professionally, and contribute to a collaborative software project.
-
-For that, I am genuinely grateful to my mentors and everyone who contributed to this project.
+However, I want to acknowledge my mentors for something beyond simply helping me complete the project.I would also like to acknowledge the **Hugging Face documentation**, and the other dependencies used by this package, which were valuable resources throughout the development of `mlr3hf`.
 
 ---
 
-## Final Reflection
 
-Looking back, GSoC was much more than a coding project for me.
-
-When I started, I thought the main outcome would be technical learning. Instead, I learned how to approach problems, how to communicate, how to work with experienced developers, how to accept feedback, and how to take ownership of my work.
-
-The technical concepts I learned—caching, symlinks, pagination, ETags, commit hashes, Parquet, Hugging Face APIs, and `mlr3`—are important.
-
-But the bigger lesson for me was learning **how to learn**.
-
-I started this journey with very little understanding of open-source software development. I am ending it with a real contribution, experience working with mentors and contributors, and a much clearer idea of what professional software engineering looks like.
-
-For me, that is the real meaning of GSoC.
-
----
